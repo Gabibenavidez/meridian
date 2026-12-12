@@ -642,7 +642,7 @@ async function refresh() {
         ? { label: "Note repayment", current: v.stage.paid, target: capOf(v.terms, v.stage.raised) }
         : { label: "Note funding", current: v.sold * v.terms.unitPrice, target: v.terms.maxUnits * v.terms.unitPrice };
       const position = { progress, cap: capOf(v.terms, units * v.terms.unitPrice), noteId: v.noteId, title: company?.name ?? shortId, units,
-        issueCost: units * v.terms.unitPrice, claimable: pending, status: noteBadges[status].label };
+        issueCost: units * v.terms.unitPrice, claimable: pending, status: noteBadges[status].label, tone: noteBadges[status].tone };
       const html = `<article class="note-card" id="note-${v.noteId}" data-note-status="${status}" data-funding-deadline="${v.terms.fundingDeadline}">
         <div class="note-faces">
           <div class="note-front">
@@ -685,10 +685,22 @@ async function refresh() {
       button.addEventListener("click", () => {
         const index = vaults.findIndex(({ datum }) => datum.noteId === button.dataset.viewNote);
         if (index < 0) return;
-        const { datum: { terms, sold, stage, noteId } } = vaults[index];
+        const { datum, utxo } = vaults[index];
+        const { terms, sold, stage, noteId } = datum;
         const { position, description, collateral } = cards[index];
         const raised = stage.kind === "active" ? stage.raised : sold * terms.unitPrice;
         const target = stage.kind === "active" ? stage.raised : terms.maxUnits * terms.unitPrice;
+        const canInvest = protocolNoteStatus(datum) === "funding" && sold < terms.maxUnits;
+        const openInvestment = () => {
+          const card = document.getElementById(`note-${noteId}`);
+          const buy = card?.querySelector<HTMLButtonElement>('button[data-action="buy"]');
+          if (!buy || buy.disabled) return;
+          const toggle = card!.querySelector<HTMLButtonElement>(".note-flip-toggle");
+          if (toggle?.getAttribute("aria-expanded") === "false") toggle.click();
+          const details = $("note-dialog") as HTMLDialogElement;
+          details.close();
+          buy.click();
+        };
         showNoteDetails(position.title, description, [
           ["Status", position.status],
           ["Units funded", `${sold} / ${terms.maxUnits}`],
@@ -701,8 +713,12 @@ async function refresh() {
           ["Funding deadline", new Date(terms.fundingDeadline).toLocaleString()],
           ["Maturity", new Date(terms.maturity).toLocaleString()],
           ["Recovery", new Date(terms.recovery).toLocaleString()],
+          ["Vault", utxo.output.address],
           ["Note ID", noteId],
-        ], position.progress);
+        ], position.progress, button, amount => capOf(terms, amount),
+        canInvest ? openInvestment : undefined,
+        !walletSessionValid ? "Connect your Preprod wallet to invest."
+          : !buyerEligible ? "Verify your wallet in Wallet to invest." : undefined);
       });
     });
     renderOverview(vaults.map(({ datum }) => datum), names);

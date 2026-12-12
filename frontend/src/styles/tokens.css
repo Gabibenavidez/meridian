@@ -8,16 +8,17 @@
 
 :root {
   color-scheme: dark;
+  /* Brand Manual v2.0. Quantum palette and typography. */
   --background: #141318;
   --surface: #25232c;
-  --surface-interactive: #302d39;
-  --surface-elevated: #3b3747;
-  --border: #6f687e;
-  --accent: #b7b1cb;
   --text: #eeeaf4;
+  --text-muted: #9d97af;
+  --accent: #b7b1cb;
+  --border: #6f687e;
   --highlight: #e3a04a;
   --risk: #e07a68;
-  --text-muted: #9d97af;
+  --surface-interactive: #302d39;
+  --surface-elevated: #3b3747;
   --track: #34313d;
   --chart-primary: #9d8ad5;
   --on-accent: var(--background);
@@ -26,13 +27,16 @@
   --accent-pressed: color-mix(in srgb, var(--accent) 85%, var(--background));
   --funding-tint: color-mix(in srgb, var(--highlight) 12%, var(--surface));
   --risk-tint: color-mix(in srgb, var(--risk) 12%, var(--surface));
-  --font: Inter, system-ui, sans-serif;
+  --font: Inter, "Helvetica Neue", Arial, sans-serif;
   --font-code: ui-monospace, monospace;
-  --text-sm: 0.8125rem;
+  --text-caption: .75rem;
+  --text-sm: .75rem;
   --text-base: 0.9375rem;
-  --text-heading: 1.125rem;
-  --text-metric: 1.375rem;
-  --text-title: 1.5rem;
+  --text-heading: 1.5rem;
+  --text-metric: 1.125rem;
+  --text-title: 2rem;
+  --text-display-l: 2.75rem;
+  --text-display-xl: 4rem;
   --weight-medium: 500;
   --weight-semibold: 600;
   --weight-bold: 700;

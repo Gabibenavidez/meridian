@@ -245,3 +245,52 @@
   #wallet-view .investor-summary .panel:first-child { grid-column: 1 / -1; }
   #wallet-view .investor-summary .panel { padding: var(--space-3); }
 }
+
+.note-detail-sales {
+  display: grid;
+  gap: var(--space-2);
+  border-top: 1px solid var(--divider);
+  padding-block-start: var(--space-3);
+}
+.note-detail-intro, .note-detail-highlight, .note-detail-risk { display: grid; gap: var(--space-2); }
+.note-detail-intro .badge { justify-self: start; }
+.note-detail-highlight, .note-detail-risk { padding: var(--space-3); border-radius: var(--radius-card); }
+.note-detail-highlight { background: var(--surface-interactive); }
+.note-detail-risk { border: 1px solid var(--risk-tint); }
+.note-detail-risk h3 { color: var(--risk); }
+
+#note-dialog {
+  width: min(45rem, calc(100% - 2rem));
+  background: var(--background);
+  border-radius: 1rem;
+}
+#note-dialog .invest-review-content { gap: var(--space-4); padding: var(--space-4); }
+#note-dialog .note-detail-intro { gap: var(--space-1); }
+#note-detail-reference { font-size: var(--text-title); line-height: 1.1875; }
+#note-dialog :is(.note-detail-highlight, .note-detail-risk) { padding: var(--space-4); }
+#note-dialog .note-detail-highlight .metric { font-size: var(--text-title); line-height: 1.1875; }
+#note-dialog .note-detail-risk { border-color: var(--risk); }
+#note-dialog .dialog-header, #note-dialog .dialog-footer { padding-inline: var(--space-4); }
+.note-detail-comparison { display: grid; gap: var(--space-2); }
+.note-detail-comparison meter { width: 100%; accent-color: var(--highlight); }
+@media (max-width: 43rem) {
+  #note-dialog { width: 100%; border-radius: 0; }
+  #note-detail-reference { font-size: var(--text-heading); }
+}
+#note-dialog .dialog-header { justify-content: flex-start; }
+#note-dialog .dialog-header, #note-dialog .dialog-footer { background: var(--background); }
+.note-detail-back { min-width: var(--control-height); padding-inline: var(--space-2); }
+#note-dialog .note-detail-highlight { background: var(--surface); }
+#note-dialog .note-detail-sales h3 { font-size: var(--text-heading); font-weight: var(--weight-semibold); }
+#note-detail-terms { display: block; }
+#note-detail-terms summary { cursor: pointer; padding-block: var(--space-2); }
+#note-detail-amounts [aria-pressed="true"] { background: var(--accent); color: var(--background); }
+#note-invest { width: 100%; }
+
+#note-invest-footer:not([hidden]) { flex-wrap: wrap; }
+#note-invest-footer[hidden] { display: none; }
+
+.investor-positions:has(> .note-card) { grid-auto-rows: 1fr; }
+.investor-positions .note-card .note-front { transform: none; }
+
+@media (max-width: 43rem) { #note-dialog { inset: 0; margin: 0; max-width: none; max-height: none; height: 100dvh; border: 0; } }

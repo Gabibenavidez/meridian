@@ -162,13 +162,59 @@
       </section>
 
       <dialog id="note-dialog" class="invest-dialog" aria-labelledby="note-dialog-title">
-        <div class="dialog-header"><h2 id="note-dialog-title"></h2><form method="dialog"><button class="button-secondary" autofocus>Close</button></form></div>
+        <div class="dialog-header"><form method="dialog"><button class="button-secondary note-detail-back" aria-label="Close">←</button></form><h2 id="note-detail-reference" tabindex="-1"></h2></div>
         <div class="invest-review-content">
-          <p class="muted" id="note-dialog-description"></p>
-          <div id="note-dialog-progress"></div>
-          <dl class="investor-terms" id="note-dialog-terms"></dl>
-          <p class="muted">Payments depend on issuer revenue. You can lose part or all of your investment.</p>
+          <div class="note-detail-intro">
+            <span class="badge" id="note-detail-status"></span>
+            <h3 id="note-dialog-title"></h3>
+            <p class="muted" id="note-dialog-description" hidden></p>
+          </div>
+          <section class="note-detail-highlight" aria-label="Maximum repayment">
+            <p class="financial-label">Maximum repayment per 1,000 tUSDCx</p>
+            <p class="metric claimable" id="note-detail-repayment"></p>
+          </section>
+          <section class="note-detail-highlight" aria-label="Note progress">
+            <p class="metric" id="note-detail-current"></p>
+            <p class="muted" id="note-detail-target"></p>
+            <div id="note-dialog-progress"></div>
+          </section>
+          <section class="note-detail-sales">
+            <h3>What your money could do</h3>
+            <p class="muted">Contractual maximum by investment amount. Actual payments depend on issuer revenue.</p>
+            <div class="button-group" id="note-detail-amounts" role="group" aria-label="Investment amount in tUSDCx">
+              <button type="button" class="button-secondary" value="500" aria-pressed="false">500</button>
+              <button type="button" class="button-secondary" value="1000" aria-pressed="true">1,000</button>
+              <button type="button" class="button-secondary" value="5000" aria-pressed="false">5,000</button>
+              <button type="button" class="button-secondary" value="10000" aria-pressed="false">10,000</button>
+            </div>
+            <div class="note-detail-comparison" aria-hidden="true">
+              <div><span class="muted">Invested</span><meter id="note-estimate-invested" min="0" aria-label="Investment amount"></meter></div>
+              <div><span class="muted">Maximum repayment</span><meter id="note-estimate-cap" min="0" aria-label="Maximum repayment"></meter></div>
+            </div>
+            <p class="metric claimable" id="note-detail-estimate" role="status"></p>
+          </section>
+          <section class="note-detail-sales">
+            <h3>How you get paid</h3>
+            <p>Payments depend on issuer revenue and stop at the contractual repayment cap.</p>
+          </section>
+          <section class="note-detail-sales">
+            <h3>Monthly revenue</h3>
+            <p class="muted">Monthly revenue history is unavailable for this note.</p>
+          </section>
+          <details class="note-detail-sales" id="note-detail-terms">
+            <summary>All terms</summary>
+            <dl class="investor-terms" id="note-dialog-terms"></dl>
+          </details>
+          <section class="note-detail-risk">
+            <h3 class="financial-label">Risks</h3>
+            <p>If revenue falls, payments can slow down. You can lose part or all of your investment.</p>
+          </section>
+          <section class="note-detail-sales">
+            <h3 class="financial-label">On-chain</h3>
+            <dl class="investor-terms" id="note-dialog-chain"></dl>
+          </section>
         </div>
+        <div class="dialog-footer" id="note-invest-footer" hidden><button id="note-invest" type="button" aria-haspopup="dialog">Invest</button><p class="muted" id="note-invest-availability" hidden></p></div>
       </dialog>
       <dialog id="invest-dialog" class="invest-dialog" aria-labelledby="invest-title">
         <form id="invest-review">
