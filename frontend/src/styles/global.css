@@ -4,13 +4,13 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--text);
-  font: var(--text-base)/1.5 var(--font);
+  font: var(--text-base)/1.4667 var(--font);
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 
 h1, h2, h3, h4, p { margin: 0; }
-h2, h3 { font-size: var(--text-heading); line-height: 1.25; }
+h2, h3 { font-size: var(--text-heading); line-height: 1.25; font-weight: var(--weight-semibold); }
 h4 { font-size: var(--text-base); font-weight: var(--weight-medium); }
 strong { font-weight: var(--weight-semibold); }
 
@@ -18,6 +18,8 @@ code {
   color: var(--text-muted);
   font: var(--text-sm)/1.5 var(--font-code);
 }
+
+a { color: var(--accent); }
 
 button, input { font: inherit; font-variant-numeric: inherit; }
 
